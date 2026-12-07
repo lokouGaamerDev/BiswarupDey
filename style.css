@@ -246,7 +246,7 @@ h2 {
 #home .img-wrap::after {
   content: "";
   position: absolute;
-  left: 58%;
+  left: 64%;
   bottom: 1.5%;
   transform: translateX(-50%);
   width: 58%;
