@@ -243,9 +243,24 @@ h2 {
   z-index: 0;
 }
 
+#home .img-wrap::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 1.5%;
+  transform: translateX(-50%);
+  width: 58%;
+  height: 7%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.38) 42%, transparent 75%);
+  filter: blur(12px);
+  z-index: 0;
+  pointer-events: none;
+}
+
 #home .img-wrap img {
   position: relative;
   z-index: 1;
+  display: block;
   width: clamp(200px, 30vw, 400px);
 }
 
