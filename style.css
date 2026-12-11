@@ -678,3 +678,117 @@ a.logo-box:active,
 .logo-box {
   position: absolute;
 }
+
+
+/* =========================================================
+   SUBTLE MOTION — page entrance, cards, skill bars and links
+   The profile photo is intentionally not animated or cursor-driven.
+   ========================================================= */
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sectionEnter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes barReveal {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes statusPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(53, 201, 111, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(53, 201, 111, 0); }
+}
+
+.card {
+  animation: pageEnter 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.section {
+  animation: sectionEnter 0.7s ease both;
+}
+
+#home { animation-delay: 0.08s; }
+#summary { animation-delay: 0.16s; }
+#experience { animation-delay: 0.24s; }
+#skills { animation-delay: 0.32s; }
+#links { animation-delay: 0.4s; }
+
+.status-dot {
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+.skill-card {
+  animation: sectionEnter 0.65s ease both;
+  transform-origin: center;
+}
+
+.skill-card:nth-of-type(1) { animation-delay: 0.08s; }
+.skill-card:nth-of-type(2) { animation-delay: 0.16s; }
+.skill-card:nth-of-type(3) { animation-delay: 0.24s; }
+.skill-card:nth-of-type(4) { animation-delay: 0.32s; }
+
+.skill-card .bar div {
+  transform-origin: left center;
+  animation: barReveal 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: 0.35s;
+}
+
+.info p {
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.info p:hover {
+  transform: translateX(4px);
+}
+
+.mini-icon {
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.info p:hover .mini-icon,
+ul li:hover .mini-icon,
+.skill-name:hover .mini-icon {
+  transform: scale(1.12);
+}
+
+.social-icons a {
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.social-icons a:hover {
+  transform: translateY(-6px);
+}
+
+.logo-img {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.logo-box:hover .logo-img {
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.28));
+}
+
+#home .img-wrap::before {
+  animation: glowBreathe 5s ease-in-out infinite alternate;
+}
+
+@keyframes glowBreathe {
+  from { opacity: 0.55; }
+  to { opacity: 0.9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
