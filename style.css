@@ -795,14 +795,14 @@ ul li:hover .mini-icon,
 
 
 /* =========================================================
-   CARD SCROLL INDICATOR — viewport-fixed rail aligned inside the glass card
-   Kept outside the clipped card so it remains visible while scrolling.
+   CARD SCROLL INDICATOR — attached to the visible right edge of the card
    ========================================================= */
 .scroll-indicator {
   position: fixed;
   z-index: 30;
   top: 50%;
-  right: calc((100vw - min(90vw, 1100px)) / 2 + 13px);
+  left: 0;
+  right: auto;
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
@@ -812,6 +812,7 @@ ul li:hover .mini-icon,
   color: rgba(255,255,255,.58);
   pointer-events: none;
   user-select: none;
+  transition: opacity .2s ease;
 }
 .scroll-indicator-label,
 .scroll-indicator-value {
@@ -856,7 +857,6 @@ ul li:hover .mini-icon,
 }
 @media (max-width: 768px) {
   .scroll-indicator {
-    right: 13px;
     gap: 7px;
   }
   .scroll-indicator-track {
@@ -867,6 +867,7 @@ ul li:hover .mini-icon,
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .scroll-indicator,
   .scroll-indicator-fill,
   .scroll-indicator-marker {
     transition: none;
