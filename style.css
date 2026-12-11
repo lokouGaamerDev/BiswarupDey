@@ -672,3 +672,9 @@ a.logo-box:active,
   border-bottom: 0 !important;
   box-shadow: none;
 }
+
+
+/* Keep the brand mark anchored to the profile card, not the browser viewport. */
+.logo-box {
+  position: absolute;
+}
