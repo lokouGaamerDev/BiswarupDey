@@ -724,7 +724,7 @@ a.logo-box:active,
 }
 
 .skill-card {
-  animation: sectionEnter 0.65s ease both;
+  animation: sectionEnter 0.65s ease backwards;
   transform-origin: center;
 }
 
