@@ -634,3 +634,22 @@ h2 {
   background: #35c96f;
   vertical-align: middle;
 }
+
+
+/* Remove browser-default link underlines from logo and social icon links */
+.logo-box,
+.logo-box:visited,
+.logo-box:hover,
+.logo-box:active,
+.social-icons a,
+.social-icons a:visited,
+.social-icons a:hover,
+.social-icons a:active {
+  text-decoration: none;
+}
+
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
