@@ -795,8 +795,8 @@ ul li:hover .mini-icon,
 
 
 /* =========================================================
-   CARD SCROLL INDICATOR — slim amber progress rail
-   Tracks the card on desktop and document scroll on mobile.
+   CARD SCROLL INDICATOR — viewport-fixed rail aligned inside the glass card
+   Kept outside the clipped card so it remains visible while scrolling.
    ========================================================= */
 .scroll-indicator {
   position: fixed;
